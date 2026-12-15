@@ -38,6 +38,9 @@ public class GenMidModelOptions {
     /** optional, skip remove background */
     private Boolean skipRemoveBackground;
 
+    /** optional, server type */
+    private Integer serverType;
+
     public GenMidModelOptions() {
     }
 
@@ -110,6 +113,15 @@ public class GenMidModelOptions {
 
     public GenMidModelOptions setComponentLabel(Integer componentLabel) {
         this.componentLabel = componentLabel;
+        return this;
+    }
+
+    public Integer getServerType() {
+        return componentLabel;
+    }
+
+    public GenMidModelOptions setServerType(Integer serverType) {
+        this.serverType = serverType;
         return this;
     }
 

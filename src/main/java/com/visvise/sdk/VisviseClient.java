@@ -625,6 +625,9 @@ public class VisviseClient {
         if (opts.getLabelToId() != null) {
             imgParams.put("label_to_id", resolveFile(opts.getLabelToId(), false, rtx));
         }
+        if (opts.getServerType() != null) {
+            imgParams.put("server_type", opts.getServerType());
+        }
 
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("image_gen_model_params", imgParams);
@@ -760,8 +763,11 @@ public class VisviseClient {
         String cosUrl = resolveModelFile(modelPath, false, rtx);
         String resolvedModel = resolveAlgorithmModel(opts.getAlgorithmModel(), NodeType.RE_TOPOLOGY_CONNECTED, null, rtx);
 
+        Map<String, Object> lodParams = new HashMap<>();
+        lodParams.put("algorithm_model", resolvedModel);
+
         Map<String, Object> genParams = new HashMap<>();
-        genParams.put("algorithm_model", resolvedModel);
+        genParams.put("lod_params", lodParams);
 
         Gen3DModelRequest req = new Gen3DModelRequest();
         req.setName(opts.getName());
@@ -834,7 +840,9 @@ public class VisviseClient {
         if (opts.getEnableAutoSmoothing() != null) {
             uvParams.put("enable_auto_smoothing", opts.getEnableAutoSmoothing());
         }
-
+        if (opts.getOutputModelFormat() != null) {
+            uvParams.put("output_model_format", opts.getOutputModelFormat().getValue());
+        }
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("uv_params", uvParams);
         List<String> modelIds = api.gen3DModel(opts.getName(), NodeType.UV.getValue(),

@@ -1,5 +1,7 @@
 package com.visvise.sdk.options;
 
+import com.visvise.sdk.enums.ModelFormat;
+
 /**
  * GenUVOptions defines optional parameters for GenUV
  */
@@ -10,6 +12,9 @@ public class GenUVOptions {
     private String algorithmModel;
     /** optional, enable auto-smoothing */
     private Boolean enableAutoSmoothing;
+
+   /** optional, output format */
+    private ModelFormat modelFormat;
 
     public GenUVOptions() {
     }
@@ -38,6 +43,15 @@ public class GenUVOptions {
 
     public GenUVOptions setEnableAutoSmoothing(Boolean enableAutoSmoothing) {
         this.enableAutoSmoothing = enableAutoSmoothing;
+        return this;
+    }
+
+    public ModelFormat getOutputModelFormat() {
+        return modelFormat;
+    }
+
+    public GenUVOptions setOutputModelFormat(ModelFormat modelFormat) {
+        this.modelFormat = modelFormat;
         return this;
     }
 
