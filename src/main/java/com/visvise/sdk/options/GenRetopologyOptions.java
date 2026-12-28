@@ -27,6 +27,9 @@ public class GenRetopologyOptions {
      * 指向第一段「重拓扑-连通体」资产（node_type=19）的 model_id
      */
     private String parentModelId;
+    /** optional, 输出模型是否禁用归一化，默认 false */
+    private Boolean disableNormalization;
+
 
     public GenRetopologyOptions() {
     }
@@ -102,6 +105,16 @@ public class GenRetopologyOptions {
         this.parentModelId = parentModelId;
         return this;
     }
+
+    public Boolean getDisableNormalization() {
+        return disableNormalization;
+    }
+
+    public GenRetopologyOptions setDisableNormalization(Boolean disableNormalization) {
+        this.disableNormalization = disableNormalization;
+        return this;
+    }
+
 
     public static GenRetopologyOptions create() {
         return new GenRetopologyOptions();

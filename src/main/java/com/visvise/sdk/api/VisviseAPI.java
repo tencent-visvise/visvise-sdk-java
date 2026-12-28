@@ -367,16 +367,24 @@ public class VisviseAPI {
     /**
      * Removes the background of the given images and returns the processed images.
      * 同步接口，不创建模型资产；imageList 为待抠图图片的 COS URL 数组（1~6 张）。
-     * 参数校验由服务端完成（image_list 1~6 张、mode 1~3、background_color 非空）。
+     * mode=ImageCutoutMode.BOX（3）时服务端要求传入 boxes 或 polygons，二者互斥。
      * 需要传入本地图片时，请使用 {@link com.visvise.sdk.VisviseClient#imageCutout}，
      * 由 SDK 自动上传到当前账号的 COS 目录。
      */
     public ImageCutoutResult imageCutout(List<String> imageList, ImageCutoutMode mode,
-                                         String backgroundColor, String rtx) throws WeaverError {
+                                         List<ImageCutoutBoxGroup> boxes,
+                                         List<ImageCutoutPolygonGroup> polygons,
+                                         String rtx) throws WeaverError {
         Map<String, Object> body = new HashMap<>();
         body.put("image_list", imageList);
         body.put("mode", mode != null ? mode.getValue() : 0);
-        body.put("background_color", backgroundColor);
+        if (boxes != null && !boxes.isEmpty()) {
+            body.put("boxes", boxes);
+        }
+        if (polygons != null && !polygons.isEmpty()) {
+            body.put("polygons", polygons);
+        }
+
 
         Object data = http.post("openapi/weaver/resource/image_cutout", body, rtx);
         if (data == null || !(data instanceof JsonObject)) {

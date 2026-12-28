@@ -4,9 +4,10 @@ package com.visvise.sdk.enums;
  * ImageCutoutMode represents the image cutout mode (image_cutout)
  */
 public enum ImageCutoutMode {
-    DIRECT(1, "直接抠图（输出透明背景）"),
-    SOLID_COLOR(2, "纯色底抠图"),
-    REPLACE(3, "换底并抠图");
+    DIRECT(1, "自动抠图（输出透明背景）"),
+    SOLID_COLOR(2, "自动抠图（纯色底）"),
+    /** 自定义区域抠图：服务端要求同时传入 boxes 或 polygons（二者互斥） */
+    BOX(3, "自定义区域抠图");
 
     private final int value;
     private final String description;

@@ -4,15 +4,20 @@ import com.visvise.sdk.VisviseClient;
 import com.visvise.sdk.enums.Environment;
 import com.visvise.sdk.enums.ImageCutoutMode;
 import com.visvise.sdk.exceptions.WeaverError;
+import com.visvise.sdk.models.ImageCutoutPoint;
+import com.visvise.sdk.models.ImageCutoutPolygon;
+import com.visvise.sdk.models.ImageCutoutPolygonGroup;
 import com.visvise.sdk.models.ImageCutoutResult;
 import com.visvise.sdk.options.ClientOptions;
+import com.visvise.sdk.options.ImageCutoutOptions;
 
+import java.util.Arrays;
 import java.util.Collections;
 
 /**
  * Example: image_cutout —— 图片抠图
  *
- * 对输入图片抠图，支持直接抠图（透明底）、纯色底抠图、换底并抠图三种模式。
+ * 对输入图片抠图，支持自动抠图（透明底）、自动抠图（纯色底）、自定义区域抠图（框 / 多边形）三种模式。
  * 同步接口，不创建模型资产，直接返回处理后图片的 COS URL。
  */
 public class ImageCutoutExample {
@@ -34,19 +39,45 @@ public class ImageCutoutExample {
 
         System.out.println("[image_cutout] 开始抠图，输入图片：" + MAIN_VIEW);
 
+        // 1) 自动抠图（透明底）
         ImageCutoutResult result = client.imageCutout(
                 Collections.singletonList(MAIN_VIEW),
                 ImageCutoutMode.DIRECT,
-                "white",
+                null,
                 RTX);
 
         if (result == null || result.getImageList() == null) {
             System.out.println("[image_cutout] 未返回结果");
             return;
         }
-        System.out.println("[image_cutout] 抠图完成，底色=" + result.getBackgroundColor());
+        System.out.println("[image_cutout] 抠图完成");
         for (String url : result.getImageList()) {
             System.out.println("  " + url);
+        }
+
+        // 2) 自定义区域抠图（多边形）
+        ImageCutoutPolygon polygon = new ImageCutoutPolygon(Arrays.asList(
+                new ImageCutoutPoint(100d, 80d),
+                new ImageCutoutPoint(900d, 80d),
+                new ImageCutoutPoint(900d, 920d),
+                new ImageCutoutPoint(100d, 920d)));
+        ImageCutoutPolygonGroup group = new ImageCutoutPolygonGroup(0, Collections.singletonList(polygon))
+                .setMaterialType("opaque")
+                .setMode("low_poly");
+
+        ImageCutoutOptions opts = ImageCutoutOptions.create()
+                .setPolygons(Collections.singletonList(group));
+
+        ImageCutoutResult polygonResult = client.imageCutout(
+                Collections.singletonList(MAIN_VIEW),
+                ImageCutoutMode.BOX,
+                opts,
+                RTX);
+        if (polygonResult != null && polygonResult.getImageList() != null) {
+            System.out.println("[image_cutout] 多边形抠图完成");
+            for (String url : polygonResult.getImageList()) {
+                System.out.println("  " + url);
+            }
         }
     }
 }

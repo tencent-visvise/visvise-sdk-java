@@ -6,7 +6,8 @@ package com.visvise.sdk.enums;
 public enum ModelFormat {
     FBX("fbx", "FBX format"),
     OBJ("obj", "OBJ format"),
-    GLB("glb", "GLB format");
+    GLB("glb", "GLB format"),
+    BVH("bvh", "BVH format");
 
     private final String value;
     private final String description;

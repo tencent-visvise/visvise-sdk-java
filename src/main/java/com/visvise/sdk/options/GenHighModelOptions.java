@@ -25,6 +25,23 @@ public class GenHighModelOptions {
     private String segmentModelId;
     /** optional, single component label of the 2D segmentation asset (used with segment_model_id) */
     private Integer componentLabel;
+    /** optional, 图生高模- vv模型：输入 pkg */
+    private String inputPkg;
+    /** optional, 图生高模- vv模型：随机种子 */
+    private Integer seed;
+    /** optional, 图生高模- vv模型：是否输出详细日志 */
+    private Boolean verbose;
+    /** optional, 图生高模- vv模型：输入模型 */
+    private String inputModel;
+    /** optional, 图生高模- vv模型：输出分辨率 */
+    private String resolution;
+    /** optional, 图生高模- vv模型：预处理方式 */
+    private String preparation;
+    /** optional, 图生高模- vv模型：后处理模式 */
+    private String postprocessMode;
+    /** optional, 图生高模- vv模型：雕刻方式 */
+    private String sculptMethod;
+
     /** optional, back view to improve quality */
     private Object backView;
     /** optional, left view */
@@ -115,6 +132,79 @@ public class GenHighModelOptions {
         this.componentLabel = componentLabel;
         return this;
     }
+
+    public String getInputPkg() {
+        return inputPkg;
+    }
+
+    public GenHighModelOptions setInputPkg(String inputPkg) {
+        this.inputPkg = inputPkg;
+        return this;
+    }
+
+    public Integer getSeed() {
+        return seed;
+    }
+
+    public GenHighModelOptions setSeed(Integer seed) {
+        this.seed = seed;
+        return this;
+    }
+
+    public Boolean getVerbose() {
+        return verbose;
+    }
+
+    public GenHighModelOptions setVerbose(Boolean verbose) {
+        this.verbose = verbose;
+        return this;
+    }
+
+    public String getInputModel() {
+        return inputModel;
+    }
+
+    public GenHighModelOptions setInputModel(String inputModel) {
+        this.inputModel = inputModel;
+        return this;
+    }
+
+    public String getResolution() {
+        return resolution;
+    }
+
+    public GenHighModelOptions setResolution(String resolution) {
+        this.resolution = resolution;
+        return this;
+    }
+
+    public String getPreparation() {
+        return preparation;
+    }
+
+    public GenHighModelOptions setPreparation(String preparation) {
+        this.preparation = preparation;
+        return this;
+    }
+
+    public String getPostprocessMode() {
+        return postprocessMode;
+    }
+
+    public GenHighModelOptions setPostprocessMode(String postprocessMode) {
+        this.postprocessMode = postprocessMode;
+        return this;
+    }
+
+    public String getSculptMethod() {
+        return sculptMethod;
+    }
+
+    public GenHighModelOptions setSculptMethod(String sculptMethod) {
+        this.sculptMethod = sculptMethod;
+        return this;
+    }
+
 
     public Object getBackView() {
         return backView;

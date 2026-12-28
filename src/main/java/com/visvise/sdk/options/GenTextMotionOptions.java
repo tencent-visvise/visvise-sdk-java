@@ -27,6 +27,18 @@ public class GenTextMotionOptions {
     private Boolean enableLoop;
     /** optional, loop frames (1~20) */
     private Integer loopFrames;
+    /** optional, 文生动画：位置控制点是否开启硬约束 */
+    private Boolean rootPositionHardConstraint;
+    /** optional, 文生动画：朝向控制点是否开启硬约束 */
+    private Boolean rootHeadingHardConstraint;
+    /** optional, 文生动画：姿态控制点是否开启硬约束 */
+    private Boolean keyframeHardConstraint;
+    /**
+     * optional, 文生动画：pose 控制轨道中所有帧的 pose 按顺序排列在时间轴上的 fbx 文件，
+     * 支持本地路径 / byte[] / File / InputStream / VISVISE 平台 COS URL，本地文件自动上传
+     */
+    private Object poseModelUrl;
+
 
     public GenTextMotionOptions() {
     }
@@ -111,6 +123,43 @@ public class GenTextMotionOptions {
         this.loopFrames = loopFrames;
         return this;
     }
+
+    public Boolean getRootPositionHardConstraint() {
+        return rootPositionHardConstraint;
+    }
+
+    public GenTextMotionOptions setRootPositionHardConstraint(Boolean rootPositionHardConstraint) {
+        this.rootPositionHardConstraint = rootPositionHardConstraint;
+        return this;
+    }
+
+    public Boolean getRootHeadingHardConstraint() {
+        return rootHeadingHardConstraint;
+    }
+
+    public GenTextMotionOptions setRootHeadingHardConstraint(Boolean rootHeadingHardConstraint) {
+        this.rootHeadingHardConstraint = rootHeadingHardConstraint;
+        return this;
+    }
+
+    public Boolean getKeyframeHardConstraint() {
+        return keyframeHardConstraint;
+    }
+
+    public GenTextMotionOptions setKeyframeHardConstraint(Boolean keyframeHardConstraint) {
+        this.keyframeHardConstraint = keyframeHardConstraint;
+        return this;
+    }
+
+    public Object getPoseModelUrl() {
+        return poseModelUrl;
+    }
+
+    public GenTextMotionOptions setPoseModelUrl(Object poseModelUrl) {
+        this.poseModelUrl = poseModelUrl;
+        return this;
+    }
+
 
     public static GenTextMotionOptions create() {
         return new GenTextMotionOptions();

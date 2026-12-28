@@ -41,6 +41,9 @@ public class Gen360Options {
     private Long seed;
     /** optional, 是否矫正透视 */
     private Boolean enable15Deg;
+    /** optional, 是否开启 box 引导 matte */
+    private Boolean enableBoxGuidedMatte;
+
     /** optional, 参考图列表，图片在 gen360 中自动上传 */
     private List<ImageGen360ExtraReference> extraReferences;
     /** optional, 续改参数，views 图片在 gen360 中自动上传 */
@@ -183,6 +186,16 @@ public class Gen360Options {
         this.enable15Deg = enable15Deg;
         return this;
     }
+
+    public Boolean getEnableBoxGuidedMatte() {
+        return enableBoxGuidedMatte;
+    }
+
+    public Gen360Options setEnableBoxGuidedMatte(Boolean enableBoxGuidedMatte) {
+        this.enableBoxGuidedMatte = enableBoxGuidedMatte;
+        return this;
+    }
+
 
     public List<ImageGen360ExtraReference> getExtraReferences() {
         return extraReferences;

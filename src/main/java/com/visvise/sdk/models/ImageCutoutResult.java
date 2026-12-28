@@ -15,7 +15,7 @@ public class ImageCutoutResult {
     private List<String> imageList;
 
     /**
-     * 最终使用的底色（英文色名）；算法未返回时沿用请求传入的值
+     * Deprecated: 新协议已废弃 background_color，该字段恒为空字符串
      */
     @SerializedName("background_color")
     private String backgroundColor;

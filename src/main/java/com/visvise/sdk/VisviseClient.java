@@ -437,6 +437,10 @@ public class VisviseClient {
         if (opts.getEnable15Deg() != null) {
             img360.put("enable_15deg", opts.getEnable15Deg());
         }
+        if (opts.getEnableBoxGuidedMatte() != null) {
+            img360.put("enable_box_guided_matte", opts.getEnableBoxGuidedMatte());
+        }
+
         if (opts.getExtraReferences() != null && !opts.getExtraReferences().isEmpty()) {
             img360.put("extra_references", resolveExtraReferences(opts.getExtraReferences(), rtx));
         }
@@ -555,6 +559,31 @@ public class VisviseClient {
         if (opts.getComponentLabel() != null) {
             imgParams.put("component_label", opts.getComponentLabel());
         }
+        if (opts.getInputPkg() != null) {
+            imgParams.put("input_pkg", opts.getInputPkg());
+        }
+        if (opts.getSeed() != null) {
+            imgParams.put("seed", opts.getSeed());
+        }
+        if (opts.getVerbose() != null) {
+            imgParams.put("verbose", opts.getVerbose());
+        }
+        if (opts.getInputModel() != null) {
+            imgParams.put("input_model", opts.getInputModel());
+        }
+        if (opts.getResolution() != null) {
+            imgParams.put("resolution", opts.getResolution());
+        }
+        if (opts.getPreparation() != null) {
+            imgParams.put("preparation", opts.getPreparation());
+        }
+        if (opts.getPostprocessMode() != null) {
+            imgParams.put("postprocess_mode", opts.getPostprocessMode());
+        }
+        if (opts.getSculptMethod() != null) {
+            imgParams.put("sculpt_method", opts.getSculptMethod());
+        }
+
 
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("image_gen_model_params", imgParams);
@@ -731,6 +760,10 @@ public class VisviseClient {
         if (opts.getSmoothStrength() != null) {
             params.put("smooth_strength", opts.getSmoothStrength());
         }
+        if (opts.getDisableNormalization() != null) {
+            params.put("disable_normalization", opts.getDisableNormalization());
+        }
+
 
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("re_topology_params", params);
@@ -843,6 +876,19 @@ public class VisviseClient {
         if (opts.getOutputModelFormat() != null) {
             uvParams.put("output_model_format", opts.getOutputModelFormat().getValue());
         }
+        if (opts.getLightmapResolution() != null) {
+            uvParams.put("lightmap_resolution", opts.getLightmapResolution());
+        }
+        if (opts.getUvIslandPadding() != null) {
+            uvParams.put("uv_island_padding", opts.getUvIslandPadding());
+        }
+        if (opts.getPackIntoSameUvSpace() != null) {
+            uvParams.put("pack_into_same_uv_space", opts.getPackIntoSameUvSpace());
+        }
+        if (opts.getUvOverlap() != null) {
+            uvParams.put("uv_overlap", opts.getUvOverlap());
+        }
+
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("uv_params", uvParams);
         List<String> modelIds = api.gen3DModel(opts.getName(), NodeType.UV.getValue(),
@@ -1067,6 +1113,19 @@ public class VisviseClient {
         if (opts.getLoopFrames() != null) {
             framingParams.put("loop_frames", opts.getLoopFrames());
         }
+        if (opts.getRootPositionHardConstraint() != null) {
+            framingParams.put("root_position_hard_constraint", opts.getRootPositionHardConstraint());
+        }
+        if (opts.getRootHeadingHardConstraint() != null) {
+            framingParams.put("root_heading_hard_constraint", opts.getRootHeadingHardConstraint());
+        }
+        if (opts.getKeyframeHardConstraint() != null) {
+            framingParams.put("keyframe_hard_constraint", opts.getKeyframeHardConstraint());
+        }
+        if (opts.getPoseModelUrl() != null) {
+            framingParams.put("pose_model_url", resolveFile(opts.getPoseModelUrl(), false, rtx));
+        }
+
 
         Map<String, Object> genParams = new HashMap<>();
         genParams.put("framing_ai_params", framingParams);
@@ -1103,11 +1162,37 @@ public class VisviseClient {
      * images 支持本地路径 / VISVISE 平台 COS URL / byte[] / File / InputStream，
      * 本地文件自动上传到当前账号的 COS 目录。
      * 同步接口，不创建模型资产；参数校验由服务端完成（图片 1~6 张）。
+     *
+     * <p>mode=ImageCutoutMode.BOX（3）时需通过 opts 指定 boxes 或 polygons（二者互斥）。</p>
+     *
+     * <p>示例（自动抠图）：</p>
+     * <pre>
+     * ImageCutoutResult result = client.imageCutout(
+     *         Collections.singletonList("a.png"), ImageCutoutMode.DIRECT, null, rtx);
+     * </pre>
+     *
+     * <p>示例（按多边形抠图）：</p>
+     * <pre>
+     * ImageCutoutOptions opts = ImageCutoutOptions.create().setPolygons(
+     *         Collections.singletonList(new ImageCutoutPolygonGroup(0, null)
+     *                 .setMaterialType("opaque")
+     *                 .setMode("low_poly")
+     *                 .setPolygons(Collections.singletonList(new ImageCutoutPolygon(
+     *                         Arrays.asList(new ImageCutoutPoint(100d, 80d),
+     *                                 new ImageCutoutPoint(900d, 80d),
+     *                                 new ImageCutoutPoint(900d, 920d),
+     *                                 new ImageCutoutPoint(100d, 920d)))))));
+     * ImageCutoutResult result = client.imageCutout(
+     *         Collections.singletonList("a.png"), ImageCutoutMode.BOX, opts, rtx);
+     * </pre>
      */
     public ImageCutoutResult imageCutout(List<?> images, ImageCutoutMode mode,
-                                         String backgroundColor, String rtx) throws WeaverError {
+                                         ImageCutoutOptions opts, String rtx) throws WeaverError {
         if (images == null || images.isEmpty()) {
             throw new WeaverError(-1, "image_cutout requires at least one image");
+        }
+        if (opts == null) {
+            opts = ImageCutoutOptions.create();
         }
 
         List<String> uploadedImages = new ArrayList<>();
@@ -1115,8 +1200,9 @@ public class VisviseClient {
             uploadedImages.add(resolveFile(image, false, rtx));
         }
 
-        return api.imageCutout(uploadedImages, mode, backgroundColor, rtx);
+        return api.imageCutout(uploadedImages, mode, opts.getBoxes(), opts.getPolygons(), rtx);
     }
+
 
     /**
      * Performs 2D segmentation (SSE streaming interface)

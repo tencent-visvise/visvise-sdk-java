@@ -36,6 +36,9 @@ public class MotionSegment {
     @SerializedName("overlap_duration_with_prev")
     private Double overlapDurationWithPrev;
 
+    /** optional, 该段的动作约束（位移 / 朝向 / pose 控制点），仅文生动画 1.5 支持 */
+    private MotionConstraints constraints;
+
     public MotionSegment() {
     }
 
@@ -88,6 +91,16 @@ public class MotionSegment {
         return this;
     }
 
+    public MotionConstraints getConstraints() {
+        return constraints;
+    }
+
+    public MotionSegment setConstraints(MotionConstraints constraints) {
+        this.constraints = constraints;
+        return this;
+    }
+
+
     /**
      * Converts MotionSegment to Map for JSON serialization, omitting null
      * optional fields.
@@ -106,6 +119,9 @@ public class MotionSegment {
         }
         if (overlapDurationWithPrev != null) {
             m.put("overlap_duration_with_prev", overlapDurationWithPrev);
+        }
+        if (constraints != null) {
+            m.put("constraints", constraints.toMap());
         }
         return m;
     }
